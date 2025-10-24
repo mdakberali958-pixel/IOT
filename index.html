@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>COOLIFY - Smart AC Control</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f0f8ff;
+      text-align: center;
+      margin-top: 100px;
+    }
+    h1 { color: #007bff; }
+    button {
+      padding: 15px 40px;
+      margin: 20px;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .on { background-color: green; }
+    .off { background-color: red; }
+    .status {
+      margin-top: 40px;
+      font-size: 22px;
+      color: #333;
+    }
+  </style>
+  <script>
+    async function toggleAC(action) {
+      const res = await fetch('/toggle', {
+        method: 'POST',
+        body: new URLSearchParams({ action: action })
+      });
+      const data = await res.json();
+      document.getElementById('status').innerText = "AC is " + data.state;
+    }
+
+    async function getState() {
+      const res = await fetch('/state');
+      const data = await res.json();
+      document.getElementById('status').innerText = "AC is " + data.ac_state;
+    }
+
+    window.onload = getState;
+  </script>
+</head>
+<body>
+  <h1>🌬️ COOLIFY - Smart AC Controller</h1>
+  <button class="on" onclick="toggleAC('ON')">Turn ON</button>
+  <button class="off" onclick="toggleAC('OFF')">Turn OFF</button>
+  <div class="status" id="status">Loading...</div>
+</body>
+</html>
